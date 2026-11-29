@@ -90,7 +90,14 @@ const caCertificate =
             headers,
             body: JSON.stringify({ error: 'Database connection failed' })
         };
-    } finally {
-        if (connection) await connection.end();
+} finally {
+    if (connection) {
+        try {
+            await connection.end();
+        } catch {
+            connection.destroy();
+            console.error('Database connection cleanup failed.');
+        }
     }
+}
 };
