@@ -9,8 +9,24 @@ exports.handler = async (event, context) => {
         return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
     }
     
-    const queryType = event.queryStringParameters?.query;
-    let connection;
+  const queryType = event.queryStringParameters?.query;
+
+const allowedQueries = [
+    'top-products',
+    'segments',
+    'revenue',
+    'orders'
+];
+
+if (!allowedQueries.includes(queryType)) {
+    return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Invalid query type' })
+    };
+}
+
+let connection;
     
     try {
         connection = await mysql.createConnection({
