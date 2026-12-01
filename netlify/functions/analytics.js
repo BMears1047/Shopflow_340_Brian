@@ -94,7 +94,7 @@ const caCertificate =
                         p.product_name,
                         p.category,
                         COUNT(DISTINCT oi.order_id) as order_count,
-                        ROUND(SUM(oi.line_total), 2) as revenue
+                        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
                     FROM products p
                     JOIN order_items oi ON p.product_id = oi.product_id
                     JOIN orders o ON oi.order_id = o.order_id
@@ -111,7 +111,7 @@ const caCertificate =
                         c.customer_segment,
                         COUNT(DISTINCT c.customer_id) as customer_count,
                         COUNT(DISTINCT o.order_id) as total_orders,
-                        ROUND(COALESCE(SUM(oi.line_total), 0), 2) as actual_revenue
+                        ROUND(COALESCE(SUM(oi.quantity * oi.unit_price), 0), 2) AS actual_revenue
                     FROM customers c
                     LEFT JOIN orders o
                         ON c.customer_id = o.customer_id
@@ -128,7 +128,7 @@ const caCertificate =
                     SELECT 
                         p.category,
                         SUM(oi.quantity) as units_sold,
-                        ROUND(SUM(oi.line_total), 2) as revenue
+                        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
                     FROM products p
                     JOIN order_items oi ON p.product_id = oi.product_id
                     JOIN orders o ON oi.order_id = o.order_id
