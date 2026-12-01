@@ -65,3 +65,12 @@ Install the project dependencies, which can be done using npm ci.
 Next you need to connect your github to netlify, and configure the enviornment variables.
 next you should verify that your netlify functions are accessable.
 
+There are a number of tests that should be ran to ensure that everything is working as it should, some of which are:
+Test:                                    Expected Result:
+Browsing Products                        18 Active Products
+Nonexistent Product Search               No Results
+Matching Email                           Matching customer
+Nonexistent Email                        Validation Error
+Invalid Analytics Request                HTTP 400 Response
+SQL Injection Attempt                    Rejected Input or Input Treated as Data
+Unauthorized database Update or Delete   Permission Denied
