@@ -52,4 +52,16 @@ With the web results matching the notebook for the analytics revenue comparisons
 
 6. The main reason why we use shopflow_reader as the account for the website is to make the potential damage from the website being compromised as small as possible. If we used avnadmin, the attacker would have full access to the database and any changes they wanted to make, whereas with shopflow_reader, they would only have the minimum permissions to read the tables. that is the principal of least privilege, we do not want the account to have any more privilege than absolutely necessary for it to do its job. We need avnadmin to properly set up the database as there are many differnt setting we nmeed to change, such as setting up TLS encryption and ensuring that the permissions are set for the other user. we made sure that shopflow_reader had no permissions to do anything at first, then we added only the permissions to read the specific tables that it needed for the website to run properly.
 
-7. 
+7. for setting up this same project you would need the following confiuration for your enviornment variables:
+DB_HOST=<aiven-host>
+DB_PORT=<aiven-port>
+DB_USER=shopflow_reader
+DB_PASSWORD=<password>
+DB_NAME=shopflow
+DB_CA_CERT=<aiven-ca-certificate>
+Make sure you have an aiven account set up.
+Then you would need to clone the repository to your own github.
+Install the project dependencies, which can be done using npm ci.
+Next you need to connect your github to netlify, and configure the enviornment variables.
+next you should verify that your netlify functions are accessable.
+
